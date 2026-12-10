@@ -28,10 +28,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -47,9 +50,11 @@ import m.co.rh.id.a_flash_deck.R;
 import m.co.rh.id.a_flash_deck.ai.service.GeminiService;
 import m.co.rh.id.a_flash_deck.ai.ui.page.GenerateDeckFromExistingPage;
 import m.co.rh.id.a_flash_deck.app.provider.command.NewCardCmd;
+import m.co.rh.id.a_flash_deck.app.provider.command.PagedDeckItemsCmd;
 import m.co.rh.id.a_flash_deck.app.provider.component.ExportImportCoordinator;
 import m.co.rh.id.a_flash_deck.app.provider.component.TestWorkflowCoordinator;
 import m.co.rh.id.a_flash_deck.app.ui.component.OngoingTestBannerSV;
+import m.co.rh.id.a_flash_deck.app.ui.component.deck.DeckListSV;
 import m.co.rh.id.a_flash_deck.base.component.AppSharedPreferences;
 import m.co.rh.id.a_flash_deck.base.component.IAppNotificationHandler;
 import m.co.rh.id.a_flash_deck.base.constants.Routes;
@@ -94,6 +99,8 @@ public class HomePage extends StatefulView<Activity> implements RequireComponent
     private transient DrawerLayout mDrawerLayout;
     @NavInject
     private OngoingTestBannerSV mOngoingTestBannerSV;
+    @NavInject
+    private DeckListSV mDeckListSV;
     private transient TestWorkflowCoordinator mTestWorkflowCoordinator;
     private transient ExportImportCoordinator mExportImportCoordinator;
     private transient SuggestedCardChangeNotifier mSuggestedCardChangeNotifier;
@@ -110,6 +117,7 @@ public class HomePage extends StatefulView<Activity> implements RequireComponent
     public HomePage() {
         mAppBarSV = new AppBarSV();
         mOngoingTestBannerSV = new OngoingTestBannerSV();
+        mDeckListSV = new DeckListSV();
     }
 
     @Override
@@ -181,6 +189,36 @@ public class HomePage extends StatefulView<Activity> implements RequireComponent
         generateDeckAiButton.setOnClickListener(this);
         generateDeckFromExistingAiButton.setOnClickListener(this);
         generateDeckFromImageAiButton.setOnClickListener(this);
+
+        // Mount the deck list first on home, above the grouped actions.
+        // The list lives inside this page's ScrollView, so its RecyclerView
+        // measures all its rows (no nested scrolling) and the outer
+        // ScrollView does the scrolling. SwipeRefreshLayout would fight the
+        // ScrollView for vertical gestures, so pull-to-refresh is disabled
+        // here only; decks still refresh through DeckChangeNotifier.
+        ViewGroup containerDeckList = rootLayout.findViewById(R.id.container_deck_list);
+        View deckListView = mDeckListSV.buildView(activity, rootLayout);
+        RecyclerView deckRecyclerView = deckListView.findViewById(R.id.recyclerView);
+        deckRecyclerView.setNestedScrollingEnabled(false);
+        deckRecyclerView.setLayoutParams(new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        SwipeRefreshLayout deckSwipeRefresh = deckListView.findViewById(R.id.container_swipe_refresh_list);
+        deckSwipeRefresh.setEnabled(false);
+        deckSwipeRefresh.setLayoutParams(new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        containerDeckList.addView(deckListView);
+        // The deck list pages 10 at a time and only loads the next page when
+        // its RecyclerView scrolls to the bottom, which never happens inside
+        // this ScrollView; keep loading until every deck is shown.
+        PagedDeckItemsCmd pagedDeckItemsCmd = mDeckListSV.getPagedDeckItemsCmd();
+        mRxDisposer.add("createView_homeDeckList_loadAll",
+                pagedDeckItemsCmd.getDecksFlow()
+                        .observeOn(AndroidSchedulers.mainThread())
+                        .subscribe(decks -> {
+                            if (pagedDeckItemsCmd.getTotalCount() > decks.size()) {
+                                pagedDeckItemsCmd.loadNextPage();
+                            }
+                        }));
 
         // Mount ongoing test banner into container
         ViewGroup ongoingTestContainer = rootLayout.findViewById(R.id.container_card_ongoing_test);
@@ -545,6 +583,10 @@ public class HomePage extends StatefulView<Activity> implements RequireComponent
         if (mOngoingTestBannerSV != null) {
             mOngoingTestBannerSV.dispose(activity);
             mOngoingTestBannerSV = null;
+        }
+        if (mDeckListSV != null) {
+            mDeckListSV.dispose(activity);
+            mDeckListSV = null;
         }
         if (mSvProvider != null) {
             mSvProvider.dispose();

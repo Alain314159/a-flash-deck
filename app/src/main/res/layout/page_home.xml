@@ -40,6 +40,25 @@
                 app:iconTint="@color/white"
                 app:strokeColor="@color/teal_custom" />
 
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/text_section_decks"
+                style="@style/Theme.Aflashdeck.HomeSectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/home_section_decks" />
+
+            <FrameLayout
+                android:id="@+id/container_deck_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/text_section_create"
+                style="@style/Theme.Aflashdeck.HomeSectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/home_section_create" />
+
             <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -66,28 +85,55 @@
                     android:gravity="center"
                     android:text="@string/title_add_card"
                     app:icon="@drawable/ic_post_add_black" />
+            </GridLayout>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/text_section_study"
+                style="@style/Theme.Aflashdeck.HomeSectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/home_section_study" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="@integer/grid_column_count">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_start_test"
                     style="@style/Theme.Aflashdeck.HomeMenuButton"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_columnSpan="2"
                     android:layout_columnWeight="1"
                     android:layout_gravity="fill"
                     android:gravity="center"
                     android:text="@string/title_start_test"
                     app:icon="@drawable/ic_assignment_black" />
+            </GridLayout>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/text_section_import_export"
+                style="@style/Theme.Aflashdeck.HomeSectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/home_section_import_export" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="@integer/grid_column_count">
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/button_add_notification"
+                    android:id="@+id/button_import_deck"
                     style="@style/Theme.Aflashdeck.HomeMenuButton"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
                     android:layout_gravity="fill"
                     android:gravity="center"
-                    android:text="@string/title_add_notification_timer"
-                    app:icon="@drawable/ic_add_alarm_black" />
+                    android:text="@string/title_import_deck"
+                    app:icon="@drawable/ic_archive_black" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_export_deck"
@@ -110,17 +156,19 @@
                     android:gravity="center"
                     android:text="@string/title_export_anki"
                     app:icon="@drawable/ic_unarchive_black" />
+            </GridLayout>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/button_import_deck"
-                    style="@style/Theme.Aflashdeck.HomeMenuButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:layout_gravity="fill"
-                    android:gravity="center"
-                    android:text="@string/title_import_deck"
-                    app:icon="@drawable/ic_archive_black" />
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/text_section_generate_ai"
+                style="@style/Theme.Aflashdeck.HomeSectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/home_section_generate_ai" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="@integer/grid_column_count">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/button_generate_deck_ai"
@@ -157,6 +205,31 @@
                     android:text="@string/title_generate_deck_from_image"
                     app:icon="@drawable/ic_gemini"
                     app:iconTint="@null" />
+            </GridLayout>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/text_section_reminders"
+                style="@style/Theme.Aflashdeck.HomeSectionTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/home_section_reminders" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="@integer/grid_column_count">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_add_notification"
+                    style="@style/Theme.Aflashdeck.HomeMenuButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnSpan="2"
+                    android:layout_columnWeight="1"
+                    android:layout_gravity="fill"
+                    android:gravity="center"
+                    android:text="@string/title_add_notification_timer"
+                    app:icon="@drawable/ic_add_alarm_black" />
             </GridLayout>
 
             <androidx.cardview.widget.CardView
