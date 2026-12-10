@@ -197,7 +197,7 @@ public class HomePage extends StatefulView<Activity> implements RequireComponent
         // ScrollView for vertical gestures, so pull-to-refresh is disabled
         // here only; decks still refresh through DeckChangeNotifier.
         ViewGroup containerDeckList = rootLayout.findViewById(R.id.container_deck_list);
-        View deckListView = mDeckListSV.buildView(activity, rootLayout);
+        View deckListView = mDeckListSV.buildView(activity, containerDeckList);
         RecyclerView deckRecyclerView = deckListView.findViewById(R.id.recyclerView);
         deckRecyclerView.setNestedScrollingEnabled(false);
         deckRecyclerView.setLayoutParams(new ViewGroup.LayoutParams(
