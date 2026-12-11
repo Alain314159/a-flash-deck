@@ -1,6 +1,13 @@
 <resources>
     <string name="app_name">Flash Deck</string>
     <string name="home">Pagina principala</string>
+    <!-- Home page sections -->
+    <string name="home_section_decks">Mes pachets</string>
+    <string name="home_section_create">Crear</string>
+    <string name="home_section_study">Studiar</string>
+    <string name="home_section_import_export">Importar &amp; Exportar</string>
+    <string name="home_section_generate_ai">Generar cun IA</string>
+    <string name="home_section_reminders">Regurds</string>
     <string name="settings">Parameters</string>
     <string name="toast_back_press_exit">Schiembai anc inavon per terminar</string>
     <string name="licenses">Licenzas</string>

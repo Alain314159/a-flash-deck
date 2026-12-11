@@ -1,6 +1,13 @@
 <resources>
     <string name="app_name">Flash Deck</string>
     <string name="home">Beranda</string>
+    <!-- Home page sections -->
+    <string name="home_section_decks">Dek saya</string>
+    <string name="home_section_create">Buat</string>
+    <string name="home_section_study">Belajar</string>
+    <string name="home_section_import_export">Impor &amp; Ekspor</string>
+    <string name="home_section_generate_ai">Buat dengan AI</string>
+    <string name="home_section_reminders">Pengingat</string>
     <string name="settings">Pengaturan</string>
     <string name="toast_back_press_exit">Tekan KEMBALI lagi untuk keluar</string>
     <string name="licenses">Licensi</string>

@@ -1,6 +1,13 @@
 <resources>
     <string name="app_name">Flash Deck</string>
     <string name="home">Heim</string>
+    <!-- Home page sections -->
+    <string name="home_section_decks">Mine kortstokkar</string>
+    <string name="home_section_create">Opprett</string>
+    <string name="home_section_study">Studer</string>
+    <string name="home_section_import_export">Importer &amp; Eksporter</string>
+    <string name="home_section_generate_ai">Generer med KI</string>
+    <string name="home_section_reminders">Påminningar</string>
     <string name="settings">Innstillingar</string>
     <string name="toast_back_press_exit">Trykk ATTENT for å avslutte</string>
     <string name="licenses">Lisensar</string>

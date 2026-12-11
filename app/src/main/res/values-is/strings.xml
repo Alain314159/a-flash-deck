@@ -1,6 +1,13 @@
 <resources>
     <string name="app_name">Flash Deck</string>
     <string name="home">Heim</string>
+    <!-- Home page sections -->
+    <string name="home_section_decks">Spjöldin mín</string>
+    <string name="home_section_create">Búa til</string>
+    <string name="home_section_study">Læra</string>
+    <string name="home_section_import_export">Flytja inn &amp; út</string>
+    <string name="home_section_generate_ai">Búa til með gervigreind</string>
+    <string name="home_section_reminders">Áminningar</string>
     <string name="settings">Stillingar</string>
     <string name="toast_back_press_exit">Ýttu aftur á BACK til að hætta</string>
     <string name="licenses">Notkunarleyfi</string>

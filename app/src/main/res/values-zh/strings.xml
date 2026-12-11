@@ -2,6 +2,13 @@
 <resources>
     <string name="app_name">Flash Deck</string>
     <string name="home">主页</string>
+    <!-- Home page sections -->
+    <string name="home_section_decks">我的牌组</string>
+    <string name="home_section_create">创建</string>
+    <string name="home_section_study">学习</string>
+    <string name="home_section_import_export">导入和导出</string>
+    <string name="home_section_generate_ai">用 AI 生成</string>
+    <string name="home_section_reminders">提醒</string>
     <string name="settings">设置</string>
     <string name="toast_back_press_exit">再按一次返回键退出</string>
     <string name="licenses">许可证</string>

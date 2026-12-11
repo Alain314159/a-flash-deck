@@ -1,6 +1,13 @@
 <resources>
     <string name="app_name">Flash Deck</string>
     <string name="home">Kodu</string>
+    <!-- Home page sections -->
+    <string name="home_section_decks">Minu kaardipakid</string>
+    <string name="home_section_create">Loo</string>
+    <string name="home_section_study">Õpi</string>
+    <string name="home_section_import_export">Impordi ja ekspordi</string>
+    <string name="home_section_generate_ai">Loo tehisintellektiga</string>
+    <string name="home_section_reminders">Meeldetuletused</string>
     <string name="settings">Seaded</string>
     <string name="toast_back_press_exit">Vajuta tagasi uuesti väljumiseks</string>
     <string name="licenses">Litsentsid</string>
