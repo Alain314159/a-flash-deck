@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_topic_is_required">El tema es obligatorio</string>
+    <string name="ai_card_count_range">La cantidad de tarjetas debe ser al menos 1</string>
+    <string name="title_ai_api_key">Clave de API</string>
+    <string name="hint_api_key">Escribe tu clave de API de Gemini</string>
+    <string name="ai_settings">Ajustes de la API de Gemini</string>
+    <string name="ai_not_configured">IA sin configurar. Toca para configurarla.</string>
+    <string name="ai_configured">IA configurada</string>
+    <string name="title_generate_deck">Generar mazo con Gemini</string>
+    <string name="hint_topic">Escribe el tema (ej. Segunda Guerra Mundial)</string>
+    <string name="hint_card_count">Cantidad de tarjetas</string>
+    <string name="generate">Generar</string>
+    <string name="generating_deck">Generando el mazo.</string>
+    <string name="error_generating_deck">Error al generar el mazo</string>
+    <string name="success_generating_deck">Mazo generado: %1$s (%2$d tarjetas)</string>
+    <string name="topic_is_required">El tema es obligatorio</string>
+    <string name="remove">Eliminar</string>
+    <string name="select_model">Seleccionar modelo</string>
+    <string name="title_select_model">Seleccionar modelo de IA</string>
+    <string name="model_selected">Modelo: %s</string>
+    <string name="api_key_saved">Clave de API guardada</string>
+    <string name="api_key_removed">Clave de API eliminada</string>
+    <string name="error_saving_api_key">Error al guardar la clave de API</string>
+    <string name="error_api_key_not_configured">Configura primero tu clave de API en Ajustes</string>
+    <string name="error_fetching_models">Error al obtener los modelos</string>
+    <string name="error_no_models_available">No hay modelos disponibles</string>
+    <string name="current_model">Modelo actual: %s</string>
+    <string name="api_key_set">Ya hay una clave de API guardada. Elimínala para escribir una nueva.</string>
+    <string name="validating_api_key">Validando la clave de API\u2026</string>
+    <string name="error_invalid_api_key">Clave de API no válida. Revísala e inténtalo otra vez.</string>
+    <string name="ai_notification_title">Generador de mazos con IA</string>
+    <string name="ai_generation_started">Generando el mazo de \"%s\"\u2026</string>
+    <string name="ai_generation_success" formatted="false">Mazo \"%s\" creado con %s tarjetas</string>
+    <string name="ai_generation_failed" formatted="false">No se pudo generar el mazo de \"%s\": %s</string>
+    <string name="title_generate_deck_from_existing">Generar mazo desde mazos existentes con Gemini</string>
+    <string name="summary_selected_decks">%1$d mazo(s), %2$d tarjetas en total</string>
+    <string name="hint_prompt_instructions">¿Qué hacer con estas tarjetas?</string>
+    <string name="hint_prompt_instructions_image">Instrucciones (opcional)</string>
+    <string name="hint_max_cards">Máximo de tarjetas a generar</string>
+    <string name="ai_prompt_is_required">La instrucción es obligatoria</string>
+    <string name="ai_max_cards_range">El máximo de tarjetas debe ser al menos 1</string>
+    <string name="ai_generation_from_existing_started">Generando el mazo desde los mazos existentes\u2026</string>
+    <string name="ai_generation_from_existing_success" formatted="false">Mazo \"%s\" creado con %s tarjetas</string>
+    <string name="ai_generation_from_existing_failed" formatted="false">No se pudo generar el mazo: %s</string>
+    <string name="title_generate_deck_from_image">Generar mazo desde imágenes con Gemini</string>
+    <string name="hint_add_images">Imágenes (toca el botón de abajo para añadir):</string>
+    <string name="ai_images_required">Se necesita al menos una imagen</string>
+    <string name="ai_generate_from_image_started">Generando el mazo desde las imágenes\u2026</string>
+    <string name="ai_generate_from_image_success" formatted="false">Mazo \"%s\" creado con %s tarjetas</string>
+    <string name="ai_generate_from_image_failed" formatted="false">No se pudo generar el mazo desde las imágenes: %s</string>
+    <string name="take_photo">Hacer foto</string>
+    <string name="pick_from_gallery">Galería</string>
+    <string name="no_images_added">Todavía no hay imágenes. Añade hasta 10 imágenes.</string>
+    <string name="title_generate_deck_from_card">Generar mazo desde una tarjeta con Gemini</string>
+    <string name="ai_card_preview_question">P: %s</string>
+    <string name="ai_card_preview_answer">R: %s</string>
+    <string name="ai_generation_from_card_started">Generando el mazo desde la tarjeta\u2026</string>
+    <string name="ai_generation_from_card_success" formatted="false">Mazo \"%s\" creado con %s tarjetas</string>
+    <string name="ai_generation_from_card_failed" formatted="false">No se pudo generar el mazo desde la tarjeta: %s</string>
+
+    <string-array name="ai_prompt_suggestions">
+        <item>Traduce todas las tarjetas al español</item>
+        <item>Crea versiones más difíciles de estas preguntas</item>
+        <item>Genera tarjetas parecidas con ejemplos diferentes</item>
+        <item>Convierte las preguntas a formato de completar el espacio</item>
+        <item>Crea tarjetas de verdadero/falso a partir de estas preguntas</item>
+        <item>Resume las respuestas en versiones más cortas</item>
+        <item>Amplía con preguntas más avanzadas</item>
+        <item>Crea tarjetas estilo apuntes de estudio</item>
+    </string-array>
+
+    <string-array name="ai_image_prompt_suggestions">
+        <item>Crea tarjetas de completar el espacio</item>
+        <item>Crea tarjetas de verdadero o falso basadas en las preguntas</item>
+        <item>Formatea las preguntas como pregunta y respuesta simple, sin opciones</item>
+        <item>Incluye explicaciones detalladas en las respuestas</item>
+        <item>Crea preguntas más difíciles basadas en el material</item>
+        <item>Concéntrate solo en los términos y definiciones clave</item>
+    </string-array>
+
+    <string-array name="ai_card_prompt_suggestions">
+        <item>Crea preguntas parecidas sobre el mismo tema</item>
+        <item>Crea versiones más difíciles de esta tarjeta</item>
+        <item>Crea versiones más fáciles de esta tarjeta</item>
+        <item>Genera preguntas de seguimiento relacionadas</item>
+        <item>Traduce esta tarjeta al español</item>
+        <item>Convierte esta pregunta a formato de completar el espacio</item>
+        <item>Crea tarjetas de verdadero/falso a partir de esta pregunta</item>
+        <item>Amplía con preguntas más avanzadas sobre este tema</item>
+    </string-array>
+</resources>

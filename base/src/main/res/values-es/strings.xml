@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_record">Sin grabación</string>
+    <string name="press_and_hold_to_record">Mantén pulsado para grabar</string>
+    <string name="speak_now">¡Habla ahora!</string>
+    <string name="permission_denied_record_audio">Permiso de grabación de audio denegado</string>
+    <string name="error">Error</string>
+    <string name="cancel">Cancelar</string>
+    <string name="share_image">Compartir imagen</string>
+    <string name="ok">Aceptar</string>
+    <string name="save">Guardar</string>
+</resources>

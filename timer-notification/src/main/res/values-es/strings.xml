@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="name_is_required">El nombre es obligatorio</string>
+    <string name="error_no_deck_selected">Ningún mazo seleccionado</string>
+    <string name="title_add_notification_timer">Añadir temporizador de notificación</string>
+    <string name="save">Guardar</string>
+    <string name="form_name">Nombre</string>
+    <string name="notification_period_in_minutes">Período de notificación en minutos</string>
+    <string name="title_error">Error</string>
+    <string name="success_adding_new_notification_timer">Temporizador de notificación añadido: %s</string>
+    <string name="error_no_card_from_deck">El mazo seleccionado no tiene tarjetas</string>
+    <string name="error_loading_decks">Error al cargar los mazos</string>
+    <string name="title_confirm">Confirmar</string>
+    <string name="confirm_delete_notification_timer">¿Eliminar el temporizador de notificación %s?</string>
+    <string name="error_deleting_notification_timer">Error al eliminar el temporizador de notificación</string>
+    <string name="success_deleting_notification_timer">Temporizador de notificación eliminado: %s</string>
+    <string name="search_desc">Buscar: </string>
+    <string name="hint_type_to_search">Escribe aquí para buscar</string>
+    <string name="title_notification_timer_list">Lista de temporizadores de notificación</string>
+    <string name="notification_period_every_x_minutes">Cada %d minutos</string>
+    <string name="success_updating_new_notification_timer">Temporizador de notificación actualizado: %s</string>
+    <string name="permission_denied_notification">Permiso de notificaciones denegado; permite las notificaciones en los ajustes del sistema para recibir recordatorios de estudio</string>
+</resources>

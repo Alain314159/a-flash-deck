@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="flash_bot">Bot de repaso</string>
+    <string name="flash_bot_message">Saludos, preparé una prueba para ayudarte a estudiar, ¿quieres intentarla?</string>
+</resources>
